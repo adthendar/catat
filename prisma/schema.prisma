@@ -1,0 +1,51 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "mysql"
+ url = env("DATABASE_URL")
+}
+model User {
+ verified Boolean @default(false)
+ id String @id @default(uuid())
+ email String @unique
+ name String
+ password String
+ sessions Session[]
+ members Member[]
+}
+model Session {
+ token String @id
+ expires DateTime
+ userId String
+ user User @relation(fields:[userId],references:[id])
+}
+model Space {
+ id String @id @default(uuid())
+ name String
+ family Boolean
+ version Int @default(0)
+ invite String? @unique
+ expires DateTime?
+ members Member[]
+ events Entry[]
+}
+model Member {
+ role String @default("legacy") @db.VarChar(16)
+ userId String
+ spaceId String
+ user User @relation(fields:[userId],references:[id])
+ space Space @relation(fields:[spaceId],references:[id])
+ @@id([userId,spaceId])
+}
+model Entry {
+ spaceId String
+ seq Int
+ requestId String
+ actor String
+ payload Json
+ recordedAt DateTime @default(now())
+ space Space @relation(fields:[spaceId],references:[id])
+ @@id([spaceId,seq])
+ @@unique([spaceId,requestId])
+}

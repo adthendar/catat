@@ -1,0 +1,41 @@
+{
+  "name": "catet",
+  "private": true,
+  "scripts": {
+    "build": "npm run api:build && npm run web:build",
+    "api:build": "tsc -p apps/api",
+    "web:build": "next build apps/web --webpack",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@mantine/core": "^9.9.2",
+    "@mantine/dates": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@prisma/client": "6.19.3",
+    "@tailwindcss/postcss": "^4",
+    "dayjs": "^1.11.23",
+    "lucide-react": "latest",
+    "motion": "^12",
+    "next": "16.5.3",
+    "prisma": "6.19.3",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "socket.io": "^4",
+    "socket.io-client": "^4",
+    "tailwindcss": "^4",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "^1.58.0",
+    "prettier": "^3",
+    "typescript": "~5.9.3"
+  }
+}

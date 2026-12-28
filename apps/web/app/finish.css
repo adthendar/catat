@@ -1,0 +1,609 @@
+:root {
+  --accent: #ffca51;
+  --base: #fcfbff;
+  --tile: #fff;
+  --raised: #f3effc;
+  --txt: #2b2537;
+  --sub: #665d76;
+  --stroke: #30204716;
+  --action: #6843ab;
+  --shadow: 0 2px 5px #30204704, 0 9px 28px #30204709;
+}
+:root[data-accent="mint"] {
+  --accent: #72e3c4;
+}
+:root[data-accent="lili"] {
+  --accent: #c0afff;
+}
+:root[data-mantine-color-scheme="dark"] {
+  --base: #181622;
+  --tile: #242132;
+  --raised: #332e47;
+  --txt: #faf7ff;
+  --sub: #cdc6dc;
+  --stroke: #fff2;
+  --action: #c9b5ff;
+  --shadow: 0 6px 20px #0002;
+  --ink: #faf7ff;
+  --paper: #242132;
+  --line: 1px solid #fff2;
+  --mantine-color-body: #242132;
+  --mantine-color-text: #faf7ff;
+}
+html body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--accent) 23%, var(--base)),
+      transparent 66%
+    ),
+    var(--raised);
+  color: var(--txt);
+}
+html body main,
+html body main article {
+  background: var(--base);
+  color: var(--txt);
+}
+body main header h1 {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body main header .pill {
+  min-width: 70px;
+  max-width: 43%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+body main nav {
+  background: var(--tile);
+  border-color: var(--stroke);
+}
+html main nav button,
+html main nav button.wide-link,
+html main .nav-logo {
+  color: var(--sub);
+}
+html main nav button.sel {
+  color: var(--txt);
+}
+body
+  main
+  :is(
+    .pill,
+    .round,
+    .stats,
+    .toolbox,
+    .planner form,
+    .planner .line,
+    .inside-stack,
+    .strip button,
+    .archive > summary
+  ),
+body main .card,
+body main .money-form {
+  background: var(--tile);
+  color: var(--txt);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+}
+body main :is(.stats, .toolbox, .card, .money-form) {
+  border-radius: 24px;
+}
+body main .balance,
+body main .balance.compact,
+body main.login .auth {
+  background:
+    radial-gradient(circle at 95% 25%, #77dbff44, transparent 52%),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 18%, var(--tile)),
+      var(--tile) 64%,
+      var(--raised)
+    );
+}
+body main .balance-value {
+  letter-spacing: -0.05em;
+}
+body main .balance .free {
+  background: var(--accent);
+  color: #2b2537;
+}
+body main .balance .flex,
+body main .stats button,
+body main .toolbox > div button,
+body main .ring-text > span,
+body main .item small,
+body main .note,
+body main .planner small,
+body main .shortcuts button {
+  color: var(--sub);
+}
+body main .stats b,
+body main .item h3 {
+  color: var(--txt);
+}
+body main .balance-links button {
+  color: #292332;
+}
+body main .balance-links button:last-child {
+  background: #292332;
+  color: #fff;
+}
+body main .link {
+  color: var(--action);
+}
+body main .week {
+  background: linear-gradient(120deg, #bc4421, #df651e);
+  box-shadow: var(--shadow);
+}
+body main .week button[aria-pressed="true"] span {
+  outline-color: #fff;
+}
+html body main .cta:not(.secondary),
+html body main nav .add,
+html main nav button.sel svg,
+html body .mantine-Button-root,
+html body form .mantine-SegmentedControl-indicator,
+html main .strip button.sel {
+  background: var(--accent);
+  color: #282332;
+}
+html body form .mantine-SegmentedControl-root,
+html body .logo-tools,
+html
+  main
+  :is(
+    .trends,
+    .recap,
+    .deadline,
+    .planner .budget,
+    .inside-stack .pill,
+    .item.inspect:hover,
+    .strip button.marked:not(.sel)
+  ) {
+  background: var(--raised);
+  color: var(--txt);
+}
+html body .mantine-SegmentedControl-label[data-active] {
+  color: #282332;
+}
+html body .mantine-Input-input,
+html body .mantine-Modal-content,
+html body .mantine-Modal-header,
+html body .mantine-Combobox-dropdown,
+html body .mantine-Popover-dropdown {
+  background: var(--tile);
+  color: var(--txt);
+  border-color: var(--stroke);
+}
+html body .mantine-Input-input:focus {
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px var(--stroke);
+}
+html main .item,
+html main .slice-row {
+  border-color: var(--stroke);
+}
+html main .ring-sub,
+html main .slice-row[aria-pressed="true"],
+html main .bars button[aria-pressed="true"],
+html main .brand-grid button,
+html main .item .tag {
+  color: #282332;
+}
+html main .heatDay[aria-pressed="true"] {
+  outline: 2px solid var(--action);
+}
+html main .daily {
+  background: linear-gradient(
+    108deg,
+    var(--raised),
+    color-mix(in srgb, var(--accent) 22%, var(--tile))
+  );
+  color: var(--txt);
+}
+html main .stacked .inside-stack {
+  box-shadow: none;
+}
+html main button.palette,
+.site .palette,
+.pinned > button:first-child {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--raised);
+  color: var(--action);
+}
+.auth .palette {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 2;
+}
+main.login .auth {
+  position: relative;
+}
+.appearance,
+.story {
+  display: grid;
+  gap: 16px;
+  padding: 4px 10px 18px;
+  overflow-wrap: anywhere;
+}
+.appearance > div,
+.companion,
+.pinned,
+.preset {
+  display: flex;
+  gap: 8px;
+}
+.appearance button,
+.preset button,
+.story button,
+.journey button {
+  min-height: 44px;
+  border-radius: 15px;
+  padding: 9px 12px;
+  background: var(--raised);
+  color: var(--txt);
+  font-size: 14px;
+}
+.appearance button {
+  flex: 1;
+  color: #292332;
+}
+.appearance button[aria-pressed="true"],
+.preset button[aria-pressed="true"] {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.companion {
+  margin: 14px 0;
+}
+.companion button {
+  flex: 1;
+  min-height: 76px;
+  font-size: 12px;
+  flex-direction: column;
+  background: var(--raised);
+  border-radius: 19px;
+  padding: 8px;
+  color: var(--txt);
+}
+.companion button:nth-child(2) {
+  background: color-mix(in srgb, #36ca98 19%, var(--tile));
+}
+.companion button:last-child,
+.journey {
+  background: color-mix(in srgb, var(--accent) 28%, var(--tile));
+}
+.journey {
+  padding: 18px;
+  border-radius: 22px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.journey p,
+.story p {
+  margin: 6px 0;
+  color: var(--sub);
+}
+.story strong {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.storySlide {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  justify-items: center;
+  background: #ffca51;
+  border-radius: 24px;
+  padding: 26px 12px;
+  color: #282332;
+  animation: storyIn 0.28s ease-out;
+}
+.storySlide img {
+  width: 112px;
+}
+.slide1 {
+  background: #88e6ce;
+}
+.slide2 {
+  background: #ffab91;
+}
+.slide3 {
+  background: #c5b4ff;
+}
+.storySlide small {
+  color: #292332;
+}
+.preset {
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.pinned {
+  align-items: center;
+}
+.pinned > button:first-child {
+  font-size: 24px;
+}
+body main #ciko {
+  stroke: none;
+  pointer-events: none;
+}
+#ciko :is(.flap, .blink, .glint, .gift) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#ciko .blink {
+  animation: blink 4.8s infinite;
+}
+#ciko .flap {
+  animation: flap 3s infinite ease-in-out;
+}
+#ciko .glint {
+  animation: glint 2.4s infinite ease-in-out;
+}
+#ciko .gift {
+  animation: drop 0.72s cubic-bezier(0.33, 0, 0.67, 1) both;
+}
+body main .balance #ciko.cheer {
+  animation:
+    hop 0.65s ease-out,
+    bob 4s 0.65s infinite ease-in-out;
+}
+@keyframes storyIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes blink {
+  0%,
+  40%,
+  44%,
+  100% {
+    transform: scaleY(1);
+  }
+  42% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes flap {
+  45%,
+  60% {
+    transform: translateY(-10px) scaleX(1.03);
+  }
+}
+@keyframes glint {
+  50% {
+    transform: scale(0.55) rotate(30deg);
+    opacity: 0.4;
+  }
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-76px);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-89px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-15px) rotate(-7deg);
+  }
+  75% {
+    transform: translateY(1px) rotate(3deg);
+  }
+}
+[data-mantine-color-scheme="dark"] main .trend-values b:first-child {
+  color: #80e6c4;
+}
+[data-mantine-color-scheme="dark"] main .trend-values b:last-child {
+  color: #ffa47d;
+}
+html[data-mantine-color-scheme="dark"] body:has(.site),
+html[data-mantine-color-scheme="dark"] .site .feature-show {
+  background: var(--base);
+  color: var(--txt);
+}
+html[data-mantine-color-scheme="dark"] .site .sky {
+  background: repeating-radial-gradient(
+    circle at 50% 84%,
+    #403a74 0 17vw,
+    #342f60 17vw 28vw,
+    #292749 28vw 44vw,
+    #211f37 44vw 100vw
+  );
+}
+html[data-mantine-color-scheme="dark"] .site .sky h1 {
+  color: white;
+}
+html[data-mantine-color-scheme="dark"] .site .cloud {
+  opacity: 0.2;
+}
+@media (max-width: 480px) {
+  .site .site-nav {
+    gap: 9px;
+  }
+  main header .logo {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html body main section.balance,
+html body main.login article.auth {
+  background:
+    radial-gradient(circle at 96% 22%, #6ddcff40, transparent 52%),
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--accent) 20%, var(--tile)),
+      var(--tile) 62%,
+      var(--raised)
+    );
+}
+html body main .toolbox .daily {
+  background: linear-gradient(
+    120deg,
+    var(--raised),
+    color-mix(in srgb, var(--accent) 25%, var(--tile))
+  );
+  color: var(--txt);
+}
+html body main form.money-form {
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+}
+html body main .item small,
+html body main .slice-row small,
+html body main .ring-text small,
+html body .story > small,
+html body .appearance small,
+html body .mantine-InputWrapper-description,
+html body .mantine-Input-section {
+  color: var(--sub);
+}
+html body .mantine-Input-input::placeholder {
+  color: var(--sub);
+  opacity: 0.85;
+}
+html body main .slice-row[aria-pressed="true"] small {
+  color: #51405d;
+}
+html[data-mantine-color-scheme="dark"] .site .phone {
+  color: #292332;
+}
+html[data-mantine-color-scheme="dark"] .site .simulate {
+  background: #24293e;
+  color: var(--txt);
+}
+html[data-mantine-color-scheme="dark"] .site .demo-range {
+  background: var(--tile);
+}
+html[data-mantine-color-scheme="dark"] .site footer {
+  color: var(--txt);
+}
+html[data-mantine-color-scheme="dark"] .heatDay[data-level="0"] {
+  background: var(--tile) !important;
+  color: var(--txt);
+}
+html[data-mantine-color-scheme="dark"] .heatDay[data-level="1"] {
+  background: #553331 !important;
+  color: #ffeadd;
+}
+html[data-mantine-color-scheme="dark"] .heatDay[data-level="2"] {
+  background: #8e462e !important;
+  color: white;
+}
+html[data-mantine-color-scheme="dark"] .heatDay[data-level="in"] {
+  background: #195444 !important;
+  color: white;
+}
+html[data-mantine-color-scheme="dark"] .heatDay i:not(.due),
+html[data-mantine-color-scheme="dark"] .heatKey i:not(.due) {
+  background: #35e9ac;
+  box-shadow: 0 0 0 1px #185644;
+}
+html[data-mantine-color-scheme="dark"] .heatDay .due,
+html[data-mantine-color-scheme="dark"] .heatKey .due {
+  background: #c9a3ff;
+  box-shadow: 0 0 0 1px #5b3992;
+}
+html main .storySlide small {
+  color: #282332;
+}
+html main .balance-links {
+  width: fit-content;
+  max-width: 69%;
+}
+@media (max-width: 420px) {
+  html main .balance-links button {
+    font-size: 11px;
+    padding: 10px 8px;
+  }
+  body main .balance #ciko {
+    right: 0;
+    bottom: -5%;
+    width: 33%;
+  }
+}
+@media (max-width: 350px) {
+  html body main form.money-form {
+    padding: 10px;
+  }
+  body main .balance #ciko {
+    width: 28%;
+  }
+  html main .balance-links button svg {
+    display: none;
+  }
+}
+html body main .shared {
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--raised);
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.shared strong {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+html main .shared small {
+  color: var(--sub);
+}
+.shared > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+main .shared button {
+  background: var(--tile);
+  color: var(--sub);
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.shared button b {
+  color: var(--txt);
+  font-size: 15px;
+}
+html body main .balance-links button:last-child {
+  background: var(--raised);
+  color: var(--txt);
+}
+html main .balance-value {
+  position: relative;
+  z-index: 1;
+}

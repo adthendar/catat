@@ -1,0 +1,1 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/quick" android:layout_width="match_parent" android:layout_height="match_parent" android:text="+ Catet!" android:gravity="center" android:textStyle="bold" android:background="@drawable/quick_bg" android:textColor="#282432" android:textSize="18sp"/>

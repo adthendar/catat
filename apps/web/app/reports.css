@@ -1,0 +1,418 @@
+main .insights,
+main .reportGrid {
+  display: grid;
+  gap: 16px;
+  align-items: stretch;
+  margin: 16px 0;
+}
+main .insights,
+main .reportGrid > section,
+main .ledgerPanel {
+  background: var(--tile);
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-width: 0;
+  color: var(--txt);
+}
+main .insights {
+  align-items: center;
+  padding-top: 10px;
+  gap: 20px;
+}
+main .insights section {
+  padding-top: 0;
+  min-width: 0;
+}
+main .insights .spending-ring {
+  width: min(100%, 250px);
+}
+main .ring-text small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+main .ring-sub {
+  margin-top: 4px;
+}
+html main .ring-sub div {
+  background: color-mix(in srgb, #38cd98 16%, var(--tile));
+  color: var(--txt);
+  border: none;
+  padding: 12px;
+}
+html main .ring-sub div + div {
+  background: var(--raised);
+}
+main .ring-sub svg {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+main .insights .slice-row {
+  grid-template-columns: 12px 1fr auto;
+  gap: 7px 10px;
+  align-items: center;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 10px;
+  font-size: 14px;
+}
+main .insights section h2 {
+  margin: 0 0 10px 8px;
+}
+main .insights .slice-row > span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+}
+main .insights .slice-row b {
+  grid-area: 1/3/3/4;
+  font-size: 14px;
+}
+main .insights .slice-row strong {
+  grid-area: 1/2;
+}
+main .partTrack {
+  grid-area: 2/2;
+  height: 6px;
+  background: var(--stroke);
+  border-radius: 20px;
+  overflow: hidden;
+}
+main .partTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+html body main .insights .slice-row[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--txt);
+}
+html body main .insights .slice-row[aria-pressed="true"] small {
+  color: var(--sub);
+}
+main .reportGrid h2,
+main .insights h2 {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+}
+html body main .reportGrid .trends {
+  background: var(--tile);
+  margin: 0;
+}
+.periodCaption {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 4px;
+}
+main .trend-values {
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+main .trend-values span {
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--sub);
+  margin-bottom: 3px;
+}
+.trend-values i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #15b785;
+}
+.trend-values div + div i {
+  background: #ff843d;
+}
+main .bars {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--stroke) 0 1px,
+    transparent 1px 32px
+  );
+  background-size: 100% 97px;
+  background-position: 0 8px;
+  background-repeat: no-repeat;
+  gap: 3px;
+}
+main .bars button {
+  padding: 8px 2px;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--sub);
+}
+main .bars span {
+  height: 96px;
+  align-items: end;
+}
+main .bars i {
+  width: 9px;
+}
+html body main .reportGrid .bars button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--txt);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+main .pulse > div,
+main .netPanel .panelBody > div,
+main .reserveLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  min-height: 44px;
+  color: var(--sub);
+}
+main .pulse h2 {
+  margin-bottom: 8px;
+}
+main .pulse > div svg,
+main .netPanel .panelBody svg {
+  width: 18px;
+  height: 18px;
+  color: var(--action);
+}
+main .pulse b,
+main .netPanel b,
+main .reserveLine b {
+  margin-left: auto;
+  color: var(--txt);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+main .pulse small,
+main .panelBody p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 10px 0 0;
+  color: var(--sub);
+}
+main .reportGrid .netPanel,
+main .ledgerPanel {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+main .ledgerPanel {
+  margin: 14px 0 0;
+  background: var(--base);
+  border: none;
+  box-shadow: none;
+}
+main .reserveLine {
+  border-bottom: 1px solid var(--stroke);
+  margin-bottom: 10px;
+}
+main .inside-stack .flex button {
+  min-height: 44px;
+  padding: 8px 15px;
+}
+main .panelToggle,
+html body main .archive > summary {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  gap: 12px;
+  padding: 14px;
+  text-align: left;
+  font-weight: 700;
+  min-height: 60px;
+  font-size: 14px;
+  list-style: none;
+}
+html main .archive > summary::-webkit-details-marker {
+  display: none;
+}
+main .panelToggle small {
+  display: block;
+  color: var(--sub);
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+main .panelToggle > small,
+main .archive > summary svg:last-child {
+  margin-left: auto;
+}
+main .panelIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  color: var(--action);
+  flex: none;
+}
+main .panelToggle > svg,
+main .archive > summary svg {
+  color: var(--sub);
+  transition: transform 0.2s ease-out;
+}
+main .panelToggle[aria-expanded="true"] > svg,
+main .archive[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+main .panelBody {
+  padding: 0 16px 16px;
+  animation: storyIn 0.2s ease-out;
+}
+main .panelBody h4 {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--sub);
+  margin: 14px 0 4px;
+}
+main .panelBody .item {
+  border-color: var(--stroke);
+  gap: 9px;
+}
+main .panelBody .item small {
+  font-size: 12px;
+}
+main .panelBody .item .tag {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+}
+main .panelBody .item h3,
+main .panelBody .item b {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+main .panelBody .item b {
+  max-width: 44%;
+}
+main .panelBody .link {
+  min-height: 44px;
+}
+main .panelToggle:hover,
+main .panelBody .item:hover,
+main .slice-row:hover {
+  background: var(--raised);
+}
+@media (min-width: 920px) {
+  main .insights,
+  main .reportGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  main .insights {
+    align-items: start;
+    padding: 20px 24px;
+    gap: 30px;
+  }
+  main .insights section {
+    padding-top: 10px;
+    max-height: 360px;
+    overflow: auto;
+  }
+  main .reportGrid .netPanel {
+    grid-column: 1/-1;
+  }
+  main .insights .spending-ring {
+    width: 228px;
+  }
+  main .ring-sub b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 420px) {
+  main .panelToggle {
+    padding: 12px;
+    gap: 8px;
+  }
+  main .netPanel .panelToggle {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
+    gap: 3px 10px;
+  }
+  main .netPanel .panelToggle .panelIcon {
+    grid-row: 1/3;
+  }
+  main .netPanel .panelToggle b {
+    grid-area: 2/2;
+    margin: 0;
+    text-align: left;
+    font-size: 18px;
+  }
+  main .netPanel .panelToggle > svg {
+    grid-area: 1/3/3/4;
+  }
+  main .pulse > div {
+    flex-wrap: wrap;
+  }
+  main .ledgerPanel .panelBody {
+    padding: 0 10px 12px;
+  }
+}
+main .insights .ring-sub {
+  margin: 0 auto 18px;
+}
+main .ring-text > span {
+  font-size: 11px;
+  letter-spacing: 0.55px;
+}
+main .ring-text b {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .reportGrid .trend-values div b {
+  color: var(--txt);
+}
+main .ledgerPanel .item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+main .ledgerPanel .item b {
+  max-width: 140px;
+}
+main .ledgerPanel .item small {
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 920px) {
+  main .insights .spending-ring {
+    width: 256px;
+  }
+  main .insights {
+    align-items: center;
+    padding-block: 14px;
+  }
+  main .insights section {
+    max-height: 300px;
+  }
+  main .insights .ring-sub {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 450px) {
+  main .ledgerPanel .item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  main .ledgerPanel .item b {
+    grid-column: 2;
+    text-align: left;
+    max-width: 100%;
+  }
+  main .ledgerPanel .item .tag {
+    grid-row: 1/3;
+  }
+  main .ring-text > span {
+    font-size: 10px;
+  }
+  main .ring-sub div {
+    padding: 9px;
+  }
+}
