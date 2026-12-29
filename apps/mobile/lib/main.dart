@@ -18,6 +18,7 @@ part 'wallet_editor.dart';
 part 'controls.dart';
 part 'insight.dart';
 part 'cards.dart';
+part 'ciko_bar.dart';
 part 'planner.dart';
 part 'device.dart';
 part 'calendar.dart';
@@ -62,7 +63,7 @@ Widget box(Color color, Widget child) => Builder(
             )
           : color,
       borderRadius: BorderRadius.circular(23),
-      border: Border.all(color: Colors.black12),
+      border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       boxShadow: const [
         BoxShadow(color: Colors.black12, blurRadius: 14, offset: Offset(0, 3)),
       ],
@@ -475,6 +476,7 @@ class _DashboardState extends State<Dashboard>
     Map<String, Map<String, String>> choices = const {},
   }) async {
     bool split = false;
+    String? validation;
     final v = {...defaults};
     for (final e in choices.entries) {
       if (!fields.containsKey(e.key)) continue;
@@ -634,6 +636,7 @@ class _DashboardState extends State<Dashboard>
                   field('portion', 'Bagian kategori kedua', v, number: true),
                 ],
               ],
+              if (validation != null) _Alert(validation!),
               FilledButton(
                 onPressed: () {
                   if (busy) return;
@@ -649,9 +652,7 @@ class _DashboardState extends State<Dashboard>
                                     ].contains(k)
                                     ? 0
                                     : 1))) {
-                      ScaffoldMessenger.of(ctx).showSnackBar(
-                        SnackBar(content: Text('Periksa ${fields[k]}')),
-                      );
+                      refresh(() => validation = 'Periksa ${fields[k]}');
                       return;
                     }
                   }
@@ -661,10 +662,8 @@ class _DashboardState extends State<Dashboard>
                           (int.tryParse(v['portion'] ?? '') ?? 0) < 1 ||
                           int.parse(v['portion']!) >=
                               int.parse(v['amount']!))) {
-                    ScaffoldMessenger.of(ctx).showSnackBar(
-                      const SnackBar(
-                        content: Text('Periksa kategori kedua dan bagiannya'),
-                      ),
+                    refresh(
+                      () => validation = 'Periksa kategori kedua dan bagiannya',
                     );
                     return;
                   }
@@ -1002,7 +1001,6 @@ class _DashboardState extends State<Dashboard>
             ),
             key: ValueKey(g['id']),
             today: store.me!['today'],
-            previousCompleted: index > 0 && _completed(items[index - 1]),
             mask: mask,
           ),
       ],
@@ -1080,7 +1078,7 @@ class _DashboardState extends State<Dashboard>
             .colorScheme
             .surfaceContainer,
         collapsedShape: RoundedRectangleBorder(
-          side: const BorderSide(color: Colors.black12),
+          side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
           borderRadius: BorderRadius.circular(16),
         ),
         leading: const Icon(Icons.inventory_2_outlined),
@@ -1238,7 +1236,9 @@ class _DashboardState extends State<Dashboard>
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: Colors.black12),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                ),
               ),
               child: Row(
                 children: [
@@ -1548,13 +1548,7 @@ class _DashboardState extends State<Dashboard>
           Column(
             children: [
               if (busy) const LinearProgressIndicator(),
-              if (error.isNotEmpty)
-                Container(
-                  width: double.infinity,
-                  color: coral,
-                  padding: const EdgeInsets.all(10),
-                  child: Text(error, style: const TextStyle(color: ink)),
-                ),
+              if (error.isNotEmpty) _Alert(error),
               Expanded(
                 child: !ready
                     ? const Center(child: CircularProgressIndicator())
@@ -1572,42 +1566,14 @@ class _DashboardState extends State<Dashboard>
     ),
     bottomNavigationBar: store.me == null
         ? null
-        : NavigationBar(
-            selectedIndex: tab > 4 ? 0 : tab,
-            onDestinationSelected: (i) {
-              if (busy) return;
-              if (i == 2) {
-                entry();
-              } else {
-                switchTab(i);
-              }
-            },
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                label: 'Beranda',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.calendar_month),
-                label: 'Kalender',
-              ),
-              NavigationDestination(
-                icon: CircleAvatar(
-                  backgroundColor: yellow,
-                  child: Icon(Icons.add, color: ink),
-                ),
-                label: 'Catet',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.wallet_outlined),
-                label: 'Dompet',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.bar_chart),
-                label: 'Insight',
-              ),
-            ],
-          ),
+        : _CikoBar(tab > 4 ? 0 : tab, (i) {
+            if (busy) return;
+            if (i == 2) {
+              entry();
+            } else {
+              switchTab(i);
+            }
+          }),
   );
 }
 

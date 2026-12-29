@@ -270,7 +270,11 @@ class _WalletEditorState extends State<WalletEditor> {
                                 : Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
-                              color: logo == e.key ? ink : Colors.black26,
+                              color: logo == e.key
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(context)
+                                        .colorScheme
+                                        .outlineVariant,
                               width: logo == e.key ? 2 : 1,
                             ),
                           ),
@@ -345,8 +349,7 @@ class _WalletEditorState extends State<WalletEditor> {
               fillColor: Theme.of(context).colorScheme.surfaceContainer,
             ),
           ),
-          if (error != null)
-            Text(error!, style: const TextStyle(color: Colors.red)),
+          if (error != null) _Alert(error!),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: loading ? null : save,

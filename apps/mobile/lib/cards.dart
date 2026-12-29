@@ -39,7 +39,6 @@ class MoneyTile extends StatefulWidget {
   final Json item;
   final Widget child;
   final bool mask;
-  final bool previousCompleted;
   final String? today;
   const MoneyTile(
     this.index,
@@ -47,7 +46,6 @@ class MoneyTile extends StatefulWidget {
     this.child, {
     super.key,
     this.mask = false,
-    this.previousCompleted = false,
     this.today,
   });
   @override
@@ -80,145 +78,133 @@ class _MoneyTileState extends State<MoneyTile> {
               : 'Jatuh tempo')
         : '${(100 * (w['held'] + w['used']) / w['target']).floor()}% terkumpul';
     final amount = wallet ? w['balance'] : w['held'];
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        if (widget.index > 0)
-          Positioned(
-            left: 0,
-            right: 0,
-            top: -4,
-            height: 28,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: widget.previousCompleted
-                      ? _finished
-                      : shades[(widget.index - 1) % shades.length],
-                ),
-              ),
-            ),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: colors
+              .map((c) => Color.alphaBlend(const Color(0x48000000), c))
+              .toList(),
+        ),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [
+          BoxShadow(
+            blurRadius: 14,
+            color: Color(0x20000000),
+            offset: Offset(0, -3),
           ),
-        Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: colors),
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: const [
-              BoxShadow(
-                blurRadius: 14,
-                color: Color(0x20000000),
-                offset: Offset(0, -3),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Semantics(
-                button: true,
-                expanded: expanded,
-                child: InkWell(
-                  onTap: () => setState(() => expanded = !expanded),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(13, 16, 13, 18),
-                    child: DefaultTextStyle(
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                        fontFamily: 'Jakarta',
-                      ),
-                      child: Row(
-                        children: [
-                          if (wallet)
-                            SizedBox(width: 49, child: Brand(walletLogo(w)))
-                          else
-                            CircleAvatar(
-                              radius: 20,
-                              backgroundColor: Colors.white,
-                              child: Icon(_planIcon(w), color: colors.last),
-                            ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  w['name'],
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                Text(
-                                  w['kind'] ?? w['owner'] ?? 'Tabungan',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          children: [
+            Semantics(
+              button: true,
+              expanded: expanded,
+              child: InkWell(
+                onTap: () => setState(() => expanded = !expanded),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(13, 16, 13, 18),
+                  child: DefaultTextStyle(
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      fontFamily: 'Jakarta',
+                    ),
+                    child: Row(
+                      children: [
+                        if (wallet)
+                          SizedBox(width: 49, child: Brand(walletLogo(w)))
+                        else
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: Colors.white,
+                            child: Icon(_planIcon(w), color: colors.last),
                           ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                FittedBox(
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                w['name'],
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                w['kind'] ?? w['owner'] ?? 'Tabungan',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              FittedBox(
+                                child: Text(
+                                  widget.mask ? '••••••' : rp(amount),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black26,
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                child: FittedBox(
                                   child: Text(
-                                    widget.mask ? '••••••' : rp(amount),
+                                    widget.mask ? '••••' : label,
+                                    style: const TextStyle(fontSize: 11),
                                   ),
                                 ),
-                                const SizedBox(height: 3),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.black26,
-                                    borderRadius: BorderRadius.circular(18),
-                                  ),
-                                  child: FittedBox(
-                                    child: Text(
-                                      widget.mask ? '••••' : label,
-                                      style: const TextStyle(fontSize: 11),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-              AnimatedSize(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 220),
-                alignment: Alignment.topCenter,
-                curve: Curves.easeOut,
-                child: expanded
-                    ? Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.fromLTRB(7, 0, 7, 21),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Material(
-                          type: MaterialType.transparency,
-                          child: widget.child,
-                        ),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ],
-          ),
+            ),
+            AnimatedSize(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 220),
+              alignment: Alignment.topCenter,
+              curve: Curves.easeOut,
+              child: expanded
+                  ? Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.fromLTRB(7, 0, 7, 7),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: widget.child,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

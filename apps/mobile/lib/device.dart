@@ -65,7 +65,7 @@ class _PrivacyGateState extends State<_PrivacyGate>
       ),
       if (locked)
         Material(
-          color: paper,
+          color: Theme.of(context).colorScheme.surface,
           child: Center(
             child: _lock.value == null
                 ? const CircularProgressIndicator()

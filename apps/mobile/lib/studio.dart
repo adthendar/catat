@@ -13,6 +13,24 @@ ThemeData nightTheme(int index) => ThemeData(
     brightness: Brightness.dark,
     surface: const Color(0xff242132),
   ),
+  dialogTheme: const DialogThemeData(
+    backgroundColor: Color(0xff332e47),
+    surfaceTintColor: Colors.transparent,
+  ),
+  cardTheme: const CardThemeData(color: Color(0xff302b40)),
+  bottomSheetTheme: const BottomSheetThemeData(
+    backgroundColor: Color(0xff242132),
+    modalBackgroundColor: Color(0xff242132),
+  ),
+  snackBarTheme: const SnackBarThemeData(
+    behavior: SnackBarBehavior.floating,
+    backgroundColor: Color(0xfff4efff),
+    contentTextStyle: TextStyle(color: ink, fontWeight: FontWeight.w600),
+    actionTextColor: Color(0xff543497),
+  ),
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(foregroundColor: accents[index]),
+  ),
   navigationBarTheme: const NavigationBarThemeData(
     backgroundColor: Color(0xff242132),
     height: 72,
@@ -34,6 +52,41 @@ ThemeData nightTheme(int index) => ThemeData(
   ),
 );
 
+class _Alert extends StatelessWidget {
+  final String message;
+  const _Alert(this.message);
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.error_outline, color: scheme.onErrorContainer),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(
+                  color: scheme.onErrorContainer,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class StyleControl extends StatelessWidget {
   const StyleControl({super.key});
   @override
@@ -43,59 +96,67 @@ class StyleControl extends StatelessWidget {
     onPressed: () => showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: ValueListenableBuilder<int>(
-            valueListenable: styleChoice,
-            builder: (c, v, _) {
-              Future<void> update(int x) async {
-                styleChoice.value = x;
-                try {
-                  await const FlutterSecureStorage().write(
-                    key: 'catet-style',
-                    value: '$x',
-                  );
-                } catch (_) {
-                  if (c.mounted) {
-                    ScaffoldMessenger.of(c).showSnackBar(
-                      const SnackBar(
-                        content: Text('Tema hanya berlaku selama sesi ini'),
-                      ),
-                    );
+      builder: (ctx) {
+        String? warning;
+        return StatefulBuilder(
+          builder: (ctx, refresh) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: ValueListenableBuilder<int>(
+                valueListenable: styleChoice,
+                builder: (c, v, _) {
+                  Future<void> update(int x) async {
+                    styleChoice.value = x;
+                    try {
+                      await const FlutterSecureStorage().write(
+                        key: 'catet-style',
+                        value: '$x',
+                      );
+                    } catch (_) {
+                      if (c.mounted) {
+                        refresh(
+                          () => warning = 'Tema hanya berlaku selama sesi ini',
+                        );
+                      }
+                    }
                   }
-                }
-              }
 
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('Tampilan', style: title),
-                  const SizedBox(height: 18),
-                  SwitchBar(
-                    options: const {'0': 'Sistem', '1': 'Terang', '2': 'Gelap'},
-                    value: '${v ~/ 3}',
-                    onSelect: (s) => update(int.parse(s) * 3 + v % 3),
-                  ),
-                  const SizedBox(height: 16),
-                  Wrap(
-                    spacing: 8,
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      for (int i = 0; i < 3; i++)
-                        ChoiceChip(
-                          label: Text(['Madu', 'Mint', 'Lili'][i]),
-                          avatar: CircleAvatar(backgroundColor: accents[i]),
-                          selected: v % 3 == i,
-                          onSelected: (_) => update(v ~/ 3 * 3 + i),
-                        ),
+                      const Text('Tampilan', style: title),
+                      if (warning != null) _Alert(warning!),
+                      const SizedBox(height: 18),
+                      SwitchBar(
+                        options: const {
+                          '0': 'Sistem',
+                          '1': 'Terang',
+                          '2': 'Gelap',
+                        },
+                        value: '${v ~/ 3}',
+                        onSelect: (s) => update(int.parse(s) * 3 + v % 3),
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          for (int i = 0; i < 3; i++)
+                            ChoiceChip(
+                              label: Text(['Madu', 'Mint', 'Lili'][i]),
+                              avatar: CircleAvatar(backgroundColor: accents[i]),
+                              selected: v % 3 == i,
+                              onSelected: (_) => update(v ~/ 3 * 3 + i),
+                            ),
+                        ],
+                      ),
                     ],
-                  ),
-                ],
-              );
-            },
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     ),
   );
 }

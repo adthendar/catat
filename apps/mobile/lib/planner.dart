@@ -282,44 +282,103 @@ extension _Planning on _DashboardState {
               onPressed: () => switchTab(10),
               child: Text("${due.first['name']} · ${due.first['due']}"),
             ),
-          Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              TextButton(onPressed: quickNote, child: const Text('Kilat')),
-              for (int i = 0; i < 4; i++)
-                TextButton(
-                  onPressed: () => switchTab(8 + i),
-                  child: Text(['Riwayat', 'Budget', 'Tagihan', 'Utang'][i]),
+
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final actions = <(String, IconData, VoidCallback, Color)>[
+                ('Kilat', Icons.bolt_rounded, quickNote, yellow),
+                ('Riwayat', Icons.history_rounded, () => switchTab(8), lilac),
+                (
+                  'Budget',
+                  Icons.pie_chart_outline_rounded,
+                  () => switchTab(9),
+                  teal,
                 ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              TextButton.icon(
-                onPressed: () => capture('speech'),
-                icon: const Icon(Icons.mic_none),
-                label: const Text('Dikte'),
-              ),
-              TextButton.icon(
-                onPressed: () => capture('scan'),
-                icon: const Icon(Icons.receipt_long_outlined),
-                label: const Text('Struk'),
-              ),
-            ],
-          ),
-          Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              TextButton(
-                onPressed: readPayments,
-                child: const Text('Notifikasi'),
-              ),
-              TextButton(
-                onPressed: openFavorites,
-                child: const Text('Favorit'),
-              ),
-            ],
+                (
+                  'Tagihan',
+                  Icons.receipt_long_outlined,
+                  () => switchTab(10),
+                  coral,
+                ),
+                ('Utang', Icons.handshake_outlined, () => switchTab(11), green),
+                ('Dikte', Icons.mic_none, () => capture('speech'), lilac),
+                (
+                  'Struk',
+                  Icons.document_scanner_outlined,
+                  () => capture('scan'),
+                  teal,
+                ),
+                (
+                  'Notifikasi',
+                  Icons.notifications_none_rounded,
+                  readPayments,
+                  yellow,
+                ),
+                ('Favorit', Icons.star_outline_rounded, openFavorites, coral),
+              ];
+              final columns =
+                  (constraints.maxWidth /
+                          (88 *
+                              MediaQuery.textScalerOf(context).scale(12) /
+                              12))
+                      .floor()
+                      .clamp(1, 3);
+              final scheme = Theme.of(context).colorScheme;
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (label, icon, action, tint) in actions)
+                    SizedBox(
+                      width:
+                          (constraints.maxWidth - 8 * (columns - 1)) / columns,
+                      child: FilledButton(
+                        onPressed: action,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Color.alphaBlend(
+                            tint.withValues(alpha: night(context) ? 0.16 : .09),
+                            scheme.surface,
+                          ),
+                          foregroundColor: scheme.onSurface,
+                          side: BorderSide(
+                            color: tint.withValues(
+                              alpha: night(context) ? 0.48 : .7,
+                            ),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 2,
+                            vertical: 10,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              icon,
+                              size: 22,
+                              color: night(context)
+                                  ? tint
+                                  : Color.lerp(tint, ink, .65),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              label,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ],
       ),
